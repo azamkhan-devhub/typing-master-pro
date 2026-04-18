@@ -1,0 +1,39 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0d0f12;
+  --surface:  #13161b;
+  --surface2: #1a1e26;
+  --border:   rgba(255,255,255,0.07);
+  --accent:   #00e5a0;
+  --accent2:  #7c6aff;
+  --warn:     #ff6b35;
+  --danger:   #ff3d71;
+  --text:     #e8eaf0;
+  --muted:    #5a6070;
+  --mono:     'JetBrains Mono', monospace;
+  --sans:     'Space Grotesk', sans-serif;
+}
+
+html, body, #root {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { cursor: pointer; font-family: var(--sans); }
+input  { font-family: var(--sans); }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+::selection { background: rgba(0,229,160,0.2); }
+
+@keyframes blink      { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes pulse      { 0%,100%{opacity:1} 50%{opacity:.55} }
+@keyframes comboPop   { 0%{transform:translateY(0) scale(1);opacity:1} 100%{transform:translateY(-32px) scale(1.5);opacity:0} }
+@keyframes fadeIn     { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+@keyframes scaleIn    { from{opacity:0;transform:scale(.96)} to{opacity:1;transform:scale(1)} }

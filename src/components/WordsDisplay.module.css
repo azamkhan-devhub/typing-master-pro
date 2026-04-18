@@ -1,0 +1,44 @@
+.container {
+  font-family: var(--mono);
+  font-size: 20px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+  min-height: 110px;
+  max-height: 145px;
+  overflow: hidden;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .container { font-size: 16px; }
+}
+
+.word {
+  display: inline;
+  position: relative;
+}
+
+.word::after { content: ' '; }
+
+.current { }
+
+.char { transition: color 0.04s; }
+
+.pending   { color: var(--muted); }
+.active    { color: var(--text); }
+.correct   { color: var(--accent); }
+.incorrect { color: var(--danger); background: rgba(255,61,113,0.1); border-radius: 2px; }
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.05em;
+  background: var(--accent);
+  border-radius: 1px;
+  vertical-align: text-bottom;
+  margin-right: -2px;
+  box-shadow: 0 0 7px rgba(0,229,160,0.65);
+  animation: blink 0.9s step-end infinite;
+  position: relative;
+  z-index: 2;
+}
